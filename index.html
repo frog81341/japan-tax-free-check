@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japan Tax-Free Refund Checker (Nov 2026 refund system): receipts, ¥5,000 minimum, 90-day deadline</title>
+<meta name="description" content="Check which of your Japan receipts qualify under the refund-method tax-free system that began on 1 November 2026. It shows the refund per store and day, the ¥5,000 minimum and your customs deadline.">
+<link rel="canonical" href="https://frog81341.github.io/japan-tax-free-check/">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Japan Tax-Free Refund Checker","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Checks receipts against Japan's refund-method tax-free rules (from 1 November 2026)."}</script>
+</head><body>
+<header><a class="brand" href="./">Japan Tax-Free Refund Checker</a><nav><a href="rules.html">The rules</a><a href="about.html">About &amp; privacy</a></nav></header>
+<main>
+<h1>Which of your Japan receipts will actually be refunded?</h1>
+<p class="lead">Since 1 November 2026 you pay the full price with tax and get the consumption tax back after a customs check when you leave. Enter your receipts to see which ones qualify, what you get back and the date your customs check must be done by.</p>
+<form id="form" onsubmit="return false">
+<div class="card"><div class="row">
+<label><span class="h">Departure date (optional)</span><input type="date" id="dep"></label>
+<label><span class="h">Refund operator fee, % of the refunded tax</span><input type="number" id="feePct" min="0" max="100" step="0.5" value="0"></label>
+<label><span class="h">Fixed fee per store/day, ¥</span><input type="number" id="feeFixed" min="0" step="1" value="0"></label>
+</div><p class="small">Fees depend on the shop and its refund operator. Use the figure your store's notice gives you; 0 means no fee.</p></div>
+<div class="card" style="overflow-x:auto"><table>
+<thead><tr><th>Store</th><th>Date</th><th>Total on receipt, tax included (¥)</th><th>Of which food &amp; drink (8%) (¥)</th><th title="Every item on this receipt still unused and in your hands at the airport">Carrying all items out</th><th></th></tr></thead>
+<tbody id="rows"></tbody></table>
+<p><button type="button" class="sec" id="add">+ Add receipt</button></p>
+<p class="small">Receipts from the same store on the same day are added together for the ¥5,000 minimum. If you leave even one item of a receipt behind, or use it up, the whole receipt is lost.</p></div>
+</form>
+<div id="out" aria-live="polite"></div>
+<h2>How the numbers are worked out</h2>
+<ul>
+<li>The minimum is ¥5,000 or more <b>before tax</b>, per store, per day. Food and drink are counted at 8% and everything else at 10%, so a ¥5,500 receipt of general goods just clears it.</li>
+<li>The refund equals the consumption tax in the price you paid. The tool splits it with 10/110 for general goods and 8/108 for food and drink.</li>
+<li>Your customs check must be done within 90 days, counting the day after purchase as day 1. A purchase on 1 November 2026 is good until 30 January 2027.</li>
+<li>Do the passport scan at the airport kiosk (or Visit Japan Web where offered) <b>before</b> you check in bags, with every item in your hands.</li>
+</ul>
+<p>Details and official sources are on <a href="rules.html">the rules page</a>. This is an estimate, not an official calculation. Stores round tax their own way, and the refund operator's fee decides the final amount.</p>
+</main>
+<footer>Unofficial tool. Not affiliated with Japan Customs, the National Tax Agency or any shop or refund operator. Rules checked against official pages on 5 December 2026. See <a href="about.html">About &amp; privacy</a>.</footer>
+<script src="calc.js"></script><script src="stats.js"></script><script src="app.js"></script>
+</body></html>

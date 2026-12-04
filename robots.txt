@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://frog81341.github.io/japan-tax-free-check/sitemap.xml
